@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "JobMatch Autofill",
+  "version": "0.5.0",
+  "description": "Parses your resumes, matches jobs to the right track, shows keyword gaps, builds a tailored resume, and fills applications. Never submits for you.",
+  "permissions": ["storage", "unlimitedStorage", "sidePanel", "scripting", "activeTab"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "JobMatch" },
+  "side_panel": { "default_path": "sidepanel.html" }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobMatch</title>
+<link rel="stylesheet" href="sidepanel.css">
+<script src="lib/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="logo">J</div>
+    <div><h1>JobMatch</h1><p>Your job search helper</p></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="apply" class="on">Apply</button>
+    <button data-tab="tracker">Tracker<span id="trackDot" class="badge" hidden></span></button>
+    <button data-tab="setup">Setup<span id="setupDot" class="dot" hidden></span></button>
+  </nav>
+
+  <main>
+    <!-- ================= APPLY ================= -->
+    <section id="tab-apply" class="stack">
+      <div id="setupBanner" class="card" hidden>
+        <h2 style="font-size:16px">Let's get you set up first</h2>
+        <p class="sub">It takes about two minutes and you only do it once.</p>
+        <button id="goSetup" class="btn primary block">Start setup</button>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="num">1</span><h2>Check this job</h2></div>
+        <p class="sub">Open any job page, then tap the button. I'll pick your best resume and show what's missing.</p>
+        <button id="analyze" class="btn primary block">✦ Check this job</button>
+        <div id="analysis"></div>
+      </div>
+
+      <div id="gapform"></div>
+      <div id="tailor"></div>
+      <div id="extras"></div>
+
+      <div class="card">
+        <div class="card-h"><span class="num">2</span><h2>Fill the application</h2></div>
+        <p class="sub">I fill in what I know and highlight the rest. You press Submit.</p>
+        <label class="f"><span>Resume to use</span><select id="track"></select></label>
+        <div id="tailoredRow" class="switchrow" hidden>
+          <span id="tailoredLabel">Use my tailored resume</span>
+          <label class="switch"><input type="checkbox" id="useTailored"><span></span></label>
+        </div>
+        <button id="fill" class="btn primary block" style="margin-top:12px">Fill this application</button>
+        <div id="report"></div>
+      </div>
+    </section>
+
+    <!-- ================= TRACKER ================= -->
+    <section id="tab-tracker" class="stack" hidden>
+      <div id="trackerBody"></div>
+    </section>
+
+    <!-- ================= SETUP ================= -->
+    <section id="tab-setup" class="stack" hidden>
+      <div class="card">
+        <h2 style="font-size:16px">Your setup</h2>
+        <p class="sub" id="setupText">Three quick steps.</p>
+        <div class="bar"><i id="setupBar" style="width:0%"></i></div>
+        <ul class="perks">
+          <li>🎯 Matches every job to your best resume</li>
+          <li>🔍 Shows the keywords you are missing</li>
+          <li>⚡ Fills application forms in seconds</li>
+          <li>✍️ Drafts cover letters and answers</li>
+          <li>📋 Tracks every application for you</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="num" id="n1">1</span><h2>Connect the AI</h2></div>
+        <p class="sub">JobMatch uses an AI service to read resumes and jobs. Groq has a free plan, so it is the easiest start. <a id="keyHelp" href="https://console.groq.com/keys" target="_blank">Get a free key</a></p>
+        <div class="stack">
+          <label class="f"><span>Service</span><select id="provider"></select></label>
+          <label class="f" id="baseRow" hidden><span>Service web address</span><input type="text" id="gbase" placeholder="https://.../v1"></label>
+          <label class="f"><span>Key</span><input type="password" id="gkey" placeholder="paste your key" autocomplete="off"></label>
+          <label class="f"><span>Model (<a id="modelHelp" href="https://console.groq.com/docs/models" target="_blank">see list</a>)</span><input type="text" id="gmodel" placeholder="model name"></label>
+          <button id="saveGroq" class="btn primary">Save and test</button>
+        </div>
+        <div id="gmsg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="num" id="n2">2</span><h2>Add your resumes</h2></div>
+        <p class="sub">Add a resume for each kind of job you apply to, and call it anything you like (for example "Marketing", "Nursing" or "Data Analyst"). I read it for you.</p>
+        <div id="roles"></div>
+        <div id="addBox" class="role add">
+          <div id="addToggleRow"><button id="addToggle" class="btn ghost block">＋ Add a resume</button></div>
+          <div id="addForm" hidden class="stack">
+            <label class="f"><span>What is this resume for?</span><input type="text" id="newName" maxlength="40" placeholder="e.g. Marketing, Nursing, Software"></label>
+            <label class="btn primary">Choose the PDF and add<input type="file" accept=".pdf" hidden id="newFile"></label>
+            <div id="addMsg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="num" id="n3">3</span><h2>Your details</h2></div>
+        <p class="sub">Used to fill forms. Saved automatically.</p>
+        <div id="profile"></div>
+      </div>
+
+      <div class="card">
+        <details class="more">
+          <summary>Answers I've learned</summary>
+          <p class="hint" style="margin-top:8px">When you fill a highlighted question yourself, I remember it for next time.</p>
+          <div id="bank"></div>
+        </details>
+      </div>
+
+      <p class="foot">Private by design: everything is stored in this browser. When reading a resume, your email, phone and links are removed before anything is sent to the AI.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
