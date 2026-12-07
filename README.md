@@ -1,6 +1,8 @@
-<p align="center">
-  <img src="docs/logo.png" width="96" alt="Applify logo">
-</p>
+<h3 align="center">See it in action</h3>
+
+https://github.com/user-attachments/assets/44c2e760-0298-4fde-994b-b906791379d5
+
+<p align="center"><sub>Demo with sample data. Applify also has a dark mode that follows your browser.</sub></p>
 
 <h1 align="center">Applify</h1>
 
